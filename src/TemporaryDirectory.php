@@ -31,11 +31,11 @@ class TemporaryDirectory
 
     public function create(): static
     {
-        if (empty($this->location)) {
+        if ($this->location === '') {
             $this->location = $this->getSystemTemporaryDirectory();
         }
 
-        if (empty($this->name)) {
+        if ($this->name === '') {
             $this->name = mt_rand().'-'.str_replace([' ', '.'], '', microtime());
         }
 
@@ -82,7 +82,7 @@ class TemporaryDirectory
 
     public function path(string $pathOrFilename = ''): string
     {
-        if (empty($pathOrFilename)) {
+        if ($pathOrFilename === '') {
             return $this->getFullPath();
         }
 
@@ -123,7 +123,7 @@ class TemporaryDirectory
 
     protected function getFullPath(): string
     {
-        return $this->location.(! empty($this->name) ? DIRECTORY_SEPARATOR.$this->name : '');
+        return $this->location.($this->name !== '' ? DIRECTORY_SEPARATOR.$this->name : '');
     }
 
     protected function isValidDirectoryName(string $directoryName): bool
@@ -163,7 +163,7 @@ class TemporaryDirectory
 
     protected function isFilePath(string $path): bool
     {
-        return str_contains($path, '.');
+        return str_contains(basename($path), '.');
     }
 
     protected function deleteDirectory(string $path): bool
