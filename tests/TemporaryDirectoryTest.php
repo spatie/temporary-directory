@@ -230,6 +230,76 @@ class TemporaryDirectoryTest extends TestCase
     }
 
     /** @test */
+    public function it_preserves_existing_zero_named_directories_unless_forced(): void
+    {
+        $temporaryDirectory = (new TemporaryDirectory($this->testingDirectory))
+            ->name('0')
+            ->create();
+
+        $fullPath = $this->testingDirectory.DIRECTORY_SEPARATOR.'0';
+        $filePath = $temporaryDirectory->path('keep.txt');
+        file_put_contents($filePath, 'keep');
+
+        try {
+            (new TemporaryDirectory($this->testingDirectory))->name('0')->create();
+            $this->fail('An existing directory must not be overwritten without force.');
+        } catch (PathAlreadyExists $exception) {
+            $this->assertSame('keep', file_get_contents($filePath));
+        }
+
+        $temporaryDirectory->force()->create();
+
+        $this->assertSame($fullPath, $temporaryDirectory->path());
+        $this->assertFileDoesNotExist($filePath);
+
+        touch($temporaryDirectory->path('nested'.DIRECTORY_SEPARATOR.'file.txt'));
+        $temporaryDirectory->empty();
+
+        $this->assertDirectoryExists($fullPath);
+        $this->assertDirectoryDoesNotExist($fullPath.DIRECTORY_SEPARATOR.'nested');
+        $this->assertTrue($temporaryDirectory->delete());
+        $this->assertDirectoryDoesNotExist($fullPath);
+    }
+
+    /**
+     * @test
+     * @dataProvider pathsWithDots
+     */
+    public function it_uses_only_the_last_segment_to_distinguish_files_from_directories(string $path, bool $isFile): void
+    {
+        $temporaryDirectory = (new TemporaryDirectory($this->testingDirectory))
+            ->name('temporary.directory')
+            ->create();
+
+        $fullPath = $this->testingDirectory.DIRECTORY_SEPARATOR.'temporary.directory'.DIRECTORY_SEPARATOR.$path;
+
+        $this->assertSame($fullPath, $temporaryDirectory->path($path));
+        $this->assertDirectoryExists(dirname($fullPath));
+        $this->assertSame(! $isFile, is_dir($fullPath));
+
+        if ($isFile) {
+            $this->assertFileDoesNotExist($fullPath);
+            touch($fullPath);
+            $this->assertFileExists($fullPath);
+        }
+
+        $this->assertTrue($temporaryDirectory->delete());
+        $this->assertDirectoryDoesNotExist($temporaryDirectory->path());
+    }
+
+    /** @return array<string, array{string, bool}> */
+    public function pathsWithDots(): array
+    {
+        return [
+            'dotted parent' => ['parent.with.dots'.DIRECTORY_SEPARATOR.'child', false],
+            'nested zero' => ['parent.with.dots'.DIRECTORY_SEPARATOR.'0', false],
+            'file' => ['parent.with.dots'.DIRECTORY_SEPARATOR.'file.txt', true],
+            'hidden file' => ['parent'.DIRECTORY_SEPARATOR.'.hidden', true],
+            'dotted last segment' => ['parent'.DIRECTORY_SEPARATOR.'child.with.dots', true],
+        ];
+    }
+
+    /** @test */
     public function it_can_create_a_multiple_subdirectories_in_the_temporary_directory()
     {
         $temporaryDirectory = (new TemporaryDirectory())
