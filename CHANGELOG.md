@@ -2,13 +2,25 @@
 
 All notable changes to `temporary-directory` will be documented in this file
 
+## 2.4.1 - 2026-12-16
+
+### What's changed
+
+* Preserve `"0"` as a temporary directory name, location, or path segment.
+* Create subdirectories correctly when a parent directory contains a dot. File detection still checks for a dot in the final path segment.
+* Add regression coverage for dotted paths and the create, force, empty, and delete behavior of zero-named directories.
+
+Thanks to @mokshupadhyay for the fixes in https://github.com/spatie/temporary-directory/pull/107.
+
+**Full changelog**: https://github.com/spatie/temporary-directory/compare/2.4.0...2.4.1
+
 ## 2.4.0 - 2026-06-22
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/99
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/100
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/101
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/99
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/100
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/101
 * Return static instead of self by @QuentinGab in https://github.com/spatie/temporary-directory/pull/102
 
 ### New Contributors
@@ -21,14 +33,14 @@ All notable changes to `temporary-directory` will be documented in this file
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.2.0 to 2.3.0 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/89
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/90
+* Bump dependabot/fetch-metadata from 2.2.0 to 2.3.0 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/89
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/90
 * Update issue template by @AlexVanderbist in https://github.com/spatie/temporary-directory/pull/93
 * ci: add tests for PHP 8.5 by @Chris53897 in https://github.com/spatie/temporary-directory/pull/95
 * feat: add configurable folder permissions by @matteotrubini in https://github.com/spatie/temporary-directory/pull/98
-* Bump actions/cache from 4 to 5 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/97
-* Bump actions/checkout from 4 to 6 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/96
-* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot[bot] in https://github.com/spatie/temporary-directory/pull/94
+* Bump actions/cache from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/97
+* Bump actions/checkout from 4 to 6 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/96
+* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot\[bot\] in https://github.com/spatie/temporary-directory/pull/94
 
 ### New Contributors
 
@@ -61,7 +73,7 @@ All notable changes to `temporary-directory` will be documented in this file
 * DeleteWhenDestroyed documentation by @cosmastech in https://github.com/spatie/temporary-directory/pull/74
 * Document make method by @openjck in https://github.com/spatie/temporary-directory/pull/76
 * Bump stefanzweifel/git-auto-commit-action from 4 to 5 by @dependabot in https://github.com/spatie/temporary-directory/pull/77
-* [2.x] Fix directories not being deleted in strict mode by @RVxLab in https://github.com/spatie/temporary-directory/pull/81
+* \[2.x\] Fix directories not being deleted in strict mode by @RVxLab in https://github.com/spatie/temporary-directory/pull/81
 
 ### New Contributors
 
